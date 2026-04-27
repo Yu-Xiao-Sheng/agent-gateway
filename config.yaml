@@ -1,0 +1,35 @@
+# Agent Gateway 配置
+#
+# 敏感信息（飞书凭证等）请填写在 config.local.yaml 中，该文件不会提交到 Git。
+# 本文件作为模板提交，首次使用请复制为 config.local.yaml 并填入真实配置：
+#   cp config.yaml config.local.yaml
+#   编辑 config.local.yaml 填入飞书 App ID / Secret 等
+
+feishu:
+  app_id: "${FEISHU_APP_ID}"
+  app_secret: "${FEISHU_APP_SECRET}"
+  base_url: "https://open.feishu.cn"
+  # 允许的用户 open_id 列表（空则允许所有私聊用户）
+  allowed_users: []
+  # - "ou_xxxxxxxxxxxxxxxxx"
+
+agents:
+  claude:
+    command: "claude"
+    default_args: ["--print", "--dangerously-skip-permissions"]
+    default_cwd: "~"  # 修改为你的工作目录
+    timeout: 300  # 秒
+  codex:
+    command: "codex"
+    exec_subcommand: "exec"
+    default_args: ["--full-auto"]
+    default_cwd: "~"  # 修改为你的工作目录
+    timeout: 300
+
+gateway:
+  log_level: "INFO"
+  log_file: "~/.agent-gateway/logs/gateway.log"
+  sessions_file: "~/.agent-gateway/sessions.json"
+  max_message_length: 8000  # 飞书单条消息最大字符数
+  reaction_typing: "Typing"
+  reaction_failure: "CrossMark"

@@ -1,0 +1,23 @@
+# 敏感信息
+config.local.yaml
+
+# 运行时文件
+sessions.json
+active_sessions.json
+logs/
+__pycache__/
+*.pyc
+
+# 编辑器
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# OpenViking
+.openviking/
